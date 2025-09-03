@@ -1,0 +1,306 @@
+<?php echo $this->Form->create('AnswerWorkProgram', array('role' => 'form')); ?>
+<?php
+    $count = 0;
+    if($typeMeasure['AnswerWorkProgram']['answer'] == 'action'): 
+?>
+    <div class="row">
+        <div class="col-md-12">
+            <div class="box box-success">
+                <div class="box-body table-responsive">
+                    <fieldset>
+                        <div style="text-align:center"><h3><?php echo $workProgramsOne[0]['Section']['name']; ?> (<?php echo __(' Acción o Actividad'); ?>)</h3></div>
+                        <div class="form-group">
+                            <table class="table table-bordered table-striped">
+                                <tbody>
+                                    <?php foreach($workProgramsOne as $count => $question): ?>
+                                        <?php if($question['TypeQuestion']['id'] == '63ebce5e-6e54-4d3e-8acc-2e5c3438719f'): ?>
+                                            <tr>
+                                                <td style="width:20%">
+                                                    <b>
+                                                        <?php echo $question['WorkProgram']['question']; ?>
+                                                    </b>
+                                                    <?php if($question['WorkProgram']['info']): ?>
+                                                        <button type="button" class="btn btn-box-tool" data-toggle="tooltip" title="<?php echo $question['WorkProgram']['info']; ?>" data-widget="chat-pane-toggle">
+                                                            <i class="fa fa-info-circle"></i>
+                                                        </button>
+                                                    <?php endif; ?>
+                                                </td>
+                                                <td colspan="2">
+                                                    <?php
+                                                        echo $this->Form->hidden($count.'.period_id', array('class' => 'form-control', 'type' => 'text', 'value' => $periodId));  
+
+                                                        echo $this->Form->hidden($count.'.person_id', array('class' => 'form-control', 'type' => 'text', 'value' => $personId));
+
+                                                        echo $this->Form->hidden($count.'.work_program_id', array('class' => 'form-control', 'type' => 'text', 'value' => $question['WorkProgram']['id']));
+
+
+                                                        echo $this->Form->hidden($count.'.section', array('class' => 'form-control', 'label' => false, 'value' => $section['AnswerWorkProgram']['section']));
+
+                                                        echo $this->Form->input($count.'.answer', array('class' => 'form-control', 'label' => false, 'type' => 'text', 'required' => true, 'type' => 'text', 'rows' => 3)); 
+                                                    ?>
+                                                </td>
+                                            </tr>    
+                                        <?php endif ?>
+                                    <?php endforeach; ?>
+                                    <tr>
+                                        <?php foreach($workProgramsOne as $count => $question): ?>
+                                            <?php if($question['TypeQuestion']['id'] == '63ebce64-359c-4267-bc27-2e5c3438719f'): ?>
+                                                <td>
+                                                    <b><?php echo $question['WorkProgram']['question']; ?></b>
+                                                    <?php if($question['WorkProgram']['info']): ?>
+                                                        <button type="button" class="btn btn-box-tool" data-toggle="tooltip" title="<?php echo $question['WorkProgram']['info']; ?>" data-widget="chat-pane-toggle">
+                                                            <i class="fa fa-info-circle"></i>
+                                                        </button>
+                                                    <?php endif; ?>
+                                                </td>
+                                            <?php endif ?> 
+                                        <?php endforeach; ?>
+                                    </tr> 
+                                    <tr>
+                                        <?php foreach($workProgramsOne as $count => $question): ?>
+                                            <?php if($question['TypeQuestion']['id'] == '63ebce64-359c-4267-bc27-2e5c3438719f'): ?>
+                                                <td>
+                                                    <?php
+                                                        echo $this->Form->hidden($count.'.period_id', array('class' => 'form-control', 'type' => 'text', 'value' => $periodId));  
+
+                                                        echo $this->Form->hidden($count.'.person_id', array('class' => 'form-control', 'type' => 'text', 'value' => $personId));
+
+                                                        echo $this->Form->hidden($count.'.work_program_id', array('class' => 'form-control', 'type' => 'text', 'value' => $question['WorkProgram']['id']));
+
+                                                        echo $this->Form->hidden($count.'.section', array('class' => 'form-control', 'label' => false, 'value' => $section['AnswerWorkProgram']['section']));
+
+                                                        $valueInput = NULL;
+                                                        $readonly = false;
+                                                        
+                                                        if($question['WorkProgram']['id'] == '6183ded3-15ac-413d-82b7-391085ff8141'):
+                                                            $valueInput = $this->requestAction(array('action' => 'find_field'), array($section['AnswerWorkProgram']['section'], $personId, $periodId, 'clone_name'));
+                                                            $readonly = true;
+                                                        endif;
+
+                                                        echo $this->Form->input($count.'.answer', array('class' => 'form-control', 'label' => false, 'type' => 'text', 'required' => true, 'type' => 'text', 'rows' => 3,'value' => $valueInput, 'readonly' => $readonly));
+                                                    ?>
+                                                </td>    
+                                            <?php endif ?> 
+                                        <?php endforeach; ?>
+                                    </tr> 
+                                    <?php foreach($workProgramsOne as $count => $question): ?>
+                                        <?php if($question['TypeQuestion']['id'] == '63ebce6a-34d4-433a-8fc5-2e5c3438719f'): ?>
+                                            <tr>
+                                                <td colspan="3">
+                                                    <b>
+                                                        <?php echo $question['WorkProgram']['question']; ?>
+                                                    </b>
+                                                    <?php if($question['WorkProgram']['info']): ?>
+                                                        <button type="button" class="btn btn-box-tool" data-toggle="tooltip" title="<?php echo $question['WorkProgram']['info']; ?>" data-widget="chat-pane-toggle">
+                                                            <i class="fa fa-info-circle"></i>
+                                                        </button>
+                                                    <?php endif; ?>
+                                                    <?php
+                                                        echo $this->Form->hidden($count.'.period_id', array('class' => 'form-control', 'type' => 'text', 'value' => $periodId));
+
+                                                        echo $this->Form->hidden($count.'.person_id', array('class' => 'form-control', 'type' => 'text', 'value' => $personId));
+
+                                                        echo $this->Form->hidden($count.'.work_program_id', array('class' => 'form-control', 'type' => 'text', 'value' => $question['WorkProgram']['id']));
+
+                                                        echo $this->Form->hidden($count.'.section', array('class' => 'form-control', 'label' => false, 'value' => $section['AnswerWorkProgram']['section']));
+
+                                                        echo $this->Form->input($count.'.answer', array('class' => 'form-control', 'label' => false, 'cols' => 2, 'required' => true));
+                                                    ?>
+                                                </td>
+                                            </tr>    
+                                        <?php endif ?>
+                                    <?php endforeach; ?>
+                                </tbody>    
+                            </table>
+                        </div><!-- .form-group -->
+
+                        <?php //echo $this->Form->submit('Submit', array('class' => 'btn btn-large btn-primary')); ?>
+
+                    </fieldset>
+                </div>
+            </div>
+        </div>  
+    </div><br>
+<?php else: ?>
+    <div class="row">
+        <div class="col-md-12">
+            <div class="box box-success">
+                <div class="box-body table-responsive">
+                    <fieldset>
+                        <div style="text-align:center"><h3 class="box-title"><?php echo $workProgramsTwo[0]['Section']['name']; ?> (<?php echo __(' Indicador'); ?> )</h3></div>
+                        <div class="form-group">
+                            <table class="table table-bordered table-striped">
+                                <tbody>
+                                    <?php 
+                                        $count2 = ++$count;
+                                        foreach($workProgramsTwo as $count => $question): 
+                                    ?>
+                                        <?php if($question['TypeQuestion']['id'] == '63ebce5e-6e54-4d3e-8acc-2e5c3438719f'): ?>
+                                            <tr>
+                                                <td colspan="2">
+                                                    <b>
+                                                        <?php echo $question['WorkProgram']['question']; ?>
+                                                    </b>
+                                                    <?php if($question['WorkProgram']['info']): ?>
+                                                        <button type="button" class="btn btn-box-tool" data-toggle="tooltip" title="<?php echo $question['WorkProgram']['info']; ?>" data-widget="chat-pane-toggle">
+                                                            <i class="fa fa-info-circle"></i>
+                                                        </button>
+                                                    <?php endif; ?>
+                                                </td>
+                                                <td colspan="4">
+                                                    <?php
+                                                        echo $this->Form->hidden($count2.'.period_id', array('class' => 'form-control', 'type' => 'text', 'value' => $periodId));  
+
+                                                        echo $this->Form->hidden($count2.'.person_id', array('class' => 'form-control', 'type' => 'text', 'value' => $personId));
+
+                                                        echo $this->Form->hidden($count2.'.work_program_id', array('class' => 'form-control', 'type' => 'text', 'value' => $question['WorkProgram']['id']));
+
+                                                        echo $this->Form->hidden($count2.'.section', array('class' => 'form-control', 'label' => false, 'value' => $section['AnswerWorkProgram']['section']));
+
+                                                        echo $this->Form->input($count2.'.answer', array('class' => 'form-control', 'label' => false, 'type' => 'text', 'rows' => 3, 'required' => true));
+
+                                                        $count2++;
+                                                    ?>
+                                                </td>
+                                            </tr>    
+                                        <?php endif ?>
+                                    <?php endforeach; ?>
+                                    <tr>
+                                        <?php foreach($workProgramsTwo as $count => $question): ?>
+                                            <?php if($question['TypeQuestion']['id'] == '63ebce64-359c-4267-bc27-2e5c3438719f'): ?>
+                                                <td>
+                                                    <b>
+                                                        <?php echo $question['WorkProgram']['question']; ?>
+                                                    </b>
+                                                </td>
+                                                <?php if($question['WorkProgram']['info']): ?>
+                                                    <button type="button" class="btn btn-box-tool" data-toggle="tooltip" title="<?php echo $question['WorkProgram']['info']; ?>" data-widget="chat-pane-toggle">
+                                                        <i class="fa fa-info-circle"></i>
+                                                    </button>
+                                                <?php endif; ?>
+                                            <?php endif ?> 
+                                        <?php endforeach; ?>
+                                    </tr>
+                                    <tr>
+                                        <?php foreach($workProgramsTwo as $count => $question): ?>
+                                            <?php if($question['TypeQuestion']['id'] == '63ebce64-359c-4267-bc27-2e5c3438719f'): ?>
+                                                <?php if($question['WorkProgram']['id'] == '6183e006-c8b0-4fd7-b98c-391085ff8141'): ?>
+                                                    <td>
+                                                        <?php
+                                                            echo $this->Form->hidden($count2.'.period_id', array('class' => 'form-control', 'type' => 'text', 'value' => $periodId));
+
+                                                            echo $this->Form->hidden($count2.'.person_id', array('class' => 'form-control', 'type' => 'text', 'value' => $personId));
+
+                                                            echo $this->Form->hidden($count2.'.work_program_id', array('class' => 'form-control', 'type' => 'text', 'value' => $question['WorkProgram']['id']));
+
+                                                            echo $this->Form->hidden($count2.'.section', array('class' => 'form-control', 'label' => false, 'value' => $section['AnswerWorkProgram']['section']));
+
+                                                            echo $this->Form->hidden($count2.'.answer', array('class' => 'form-control', 'label' => false, 'type' => 'text', 'id' => $question['WorkProgram']['id'], 'required' => true));
+
+                                                            $count2++;
+                                                        ?>
+                                                        <?php 
+                                                            echo $this->Form->input('Data.merge', array('class' => 'form-control', 'label' => false, 'placeholder' => $period - 1, 'type' => 'text', 'required' => true));
+
+                                                            echo $this->Form->input('Data.merge', array('class' => 'form-control', 'label' => false, 'placeholder' => $period - 2, 'type' => 'text', 'required' => true));
+
+                                                            echo $this->Form->input('Data.merge', array('class' => 'form-control', 'label' => false, 'placeholder' => $period - 3, 'type' => 'text', 'required' => true));
+                                                        ?>
+                                                    </td>
+                                                <?php else: ?>
+                                                    <td>
+                                                        <?php 
+                                                            echo $this->Form->hidden($count2.'.period_id', array('class' => 'form-control', 'type' => 'text', 'value' => $periodId));
+                                                            echo $this->Form->hidden($count2.'.person_id', array('class' => 'form-control', 'type' => 'text', 'value' => $personId));
+                                                            echo $this->Form->hidden($count2.'.work_program_id', array('class' => 'form-control', 'type' => 'text', 'value' => $question['WorkProgram']['id']));
+                                                            echo $this->Form->hidden($count2.'.section', array('class' => 'form-control', 'label' => false, 'value' => $section['AnswerWorkProgram']['section']));
+
+                                                            $valueInput = NULL;
+                                                            $readonly = false;
+                                                            
+                                                            if($question['WorkProgram']['id'] == '6183dfed-ccfc-48b4-a0fd-391085ff8141'): 
+                                                                $valueInput = $this->requestAction(array('action' => 'find_field'), array($section['AnswerWorkProgram']['section'], $personId, $periodId, 'clone_name'));
+                                                                $readonly = true;
+                                                            endif;
+
+                                                            echo $this->Form->input($count2.'.answer', array('class' => 'form-control', 'label' => false, 'type' => 'text', 'rows' => 3, 'required' => true, 'value' => $valueInput, 'readonly' => $readonly));
+
+                                                            $count2++;
+                                                        ?>
+                                                    </td>
+                                                <?php endif; ?>
+                                            <?php endif ?> 
+                                        <?php endforeach; ?>
+                                    </tr>
+                                    <?php foreach($workProgramsTwo as $count => $question): ?>
+                                        <?php if($question['TypeQuestion']['id'] == '63ebce6a-34d4-433a-8fc5-2e5c3438719f'): ?>
+                                            <tr>
+                                                <td colspan="6">
+                                                    <b>
+                                                        <?php echo $question['WorkProgram']['question']; ?>
+                                                    </b>
+                                                    <?php if($question['WorkProgram']['info']): ?>
+                                                        <button type="button" class="btn btn-box-tool" data-toggle="tooltip" title="<?php echo $question['WorkProgram']['info']; ?>" data-widget="chat-pane-toggle">
+                                                            <i class="fa fa-info-circle"></i>
+                                                        </button>
+                                                    <?php endif; ?>
+                                                    <?php 
+                                                        echo $this->Form->hidden($count2.'.period_id', array('class' => 'form-control', 'type' => 'text', 'value' => $periodId));
+
+                                                        echo $this->Form->hidden($count2.'.person_id', array('class' => 'form-control', 'type' => 'text', 'value' => $personId));
+
+                                                        echo $this->Form->hidden($count2.'.work_program_id', array('class' => 'form-control', 'type' => 'text', 'value' => $question['WorkProgram']['id']));
+
+                                                        echo $this->Form->hidden($count2.'.section', array('class' => 'form-control', 'label' => false, 'value' => $section['AnswerWorkProgram']['section']));
+
+                                                        echo $this->Form->input($count2.'.answer', array('class' => 'form-control', 'label' => false, 'cols' => 2, 'required' => true));
+                                                    
+                                                        $count2++;
+                                                    ?>
+                                                </td>
+                                            </tr>    
+                                        <?php endif ?>
+                                    <?php endforeach; ?>
+                                </tbody>    
+                            </table>
+
+                        </div><!-- .form-group -->
+
+                    </fieldset>
+
+                    <?php //echo $this->Form->end(); ?>
+
+              </div><!-- /.form -->
+
+           </div><!-- /#page-content .col-sm-9 -->
+
+        </div><!-- /#page-container .row-fluid -->
+    </div>
+<?php endif; ?>
+<br>
+<div class="row">
+    <div class="col-md-12">
+		<div class="box box-success">
+            <div class="box-body table-responsive">
+                <div class="box-tools pull-left">
+                    <?php echo $this->Form->submit('Finalizar', array('class' => 'btn btn-large btn-success', 'name' => 'end')); ?>
+                </div>
+                <div class="box-tools pull-right">
+                    <?php echo $this->Form->submit('Guardar y Agregar Nueva Medida', array('class' => 'btn btn-large btn-success', 'name' => 'more')); ?>
+                </div>
+            </div>    
+        </div>
+    </div>
+</div>    
+<script>
+    $(document).ready(function () {
+        $(".btn").hover(function(e) {
+            var str = "";
+            $("input[id^=DataMerge]").each(function(index) {
+                str = str + $(this).val()+'/';
+            });
+            
+            $('#6183e006-c8b0-4fd7-b98c-391085ff8141').val(str);
+        });    
+    });
+</script>
